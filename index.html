@@ -655,7 +655,7 @@ function compute(){
   var today = todayStr(), st = [];
   for(var i=0;i<12;i++){
     var hasList = itemsOf(i).length>0 || venceu(i);
-    var dateOk = today >= startOf(i);
+    var dateOk = i===0 || today >= startOf(i); /* janeiro liberado antes da virada, a pedido do Caio (24/12/2026) */
     var prevOk = (i===0) || (st[i-1].unlocked && st[i-1].won);
     var fita = fitaLida(i);
     var unlocked = TEST_LIBERADO ? (hasList && fita) : (hasList && dateOk && prevOk && fita);
