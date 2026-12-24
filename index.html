@@ -573,7 +573,7 @@ body.modal #map *{animation-play-state:paused!important}
 
 <script src="config.js"></script>
 <script src="fb.js"></script>
-<script src="conexao.js"></script>
+<script src="conexao.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -650,7 +650,7 @@ function guardaVitorias(){
   for(var i=0;i<12;i++) if(!venceu(i) && !vEnvio[i] && bateu(i, doneCount(i))) gravaVitoria(i, true);
 }
 
-var TEST_LIBERADO = true; /* fase de teste: todo mês com lista fica aberto, sem data nem vitória anterior */
+var TEST_LIBERADO = false; /* true = fase de teste: todo mês com lista fica aberto, sem data nem vitória anterior */
 function compute(){
   var today = todayStr(), st = [];
   for(var i=0;i<12;i++){
@@ -724,7 +724,7 @@ function renderMap(){
   renderNotes(st);
 }
 
-var contaAtual = null;
+var contaAtual = null, semRede = false; /* semRede: ainda não deu para confirmar quem entrou */
 function renderNotes(st){
   var h = '';
   if(isOwner && testMode){
@@ -733,7 +733,8 @@ function renderNotes(st){
        + '<button type="button" class="chip btn red" data-act="exittest">SAIR DO TESTE</button></div>';
   }
   var d = daysUntil(startOf(0));
-  if(signedOut) h += '<p class="note warn">MODO VISITA.</p>';
+  if(semRede) h += '<p class="note warn">SEM CONEXÃO. TENTANDO DE NOVO...</p>';
+  else if(signedOut) h += '<p class="note warn">MODO VISITA.</p>';
   else if(loadFailed) h += '<p class="note warn">NÃO CONSEGUI ALCANÇAR OS DADOS AINDA. O PROGRESSO PODE ESTAR DESATUALIZADO.</p>';
   if(acessoOk && !signedOut && !canWrite && !testMode) h += '<p class="note">MODO VISITA: SÓ CAIO LUIGI E RENARIA MARCAM AS MISSÕES.'+(!window.CONTA?'':contaAtual?'<br>ESTA CONTA NÃO É DA DUPLA. <button type="button" class="lk" data-act="sair">SAIR</button>':'<br>É DA DUPLA? <button type="button" class="lk" data-act="entrar">ENTRAR</button>')+'</p>';
   if(window.CONTA && contaAtual && canWrite) h += '<p class="note">'+(isOwner?'CAIO LUIGI':'RENARIA')+' ENTROU NO JOGO. <button type="button" class="lk" data-act="sair">SAIR</button></p>';
@@ -965,6 +966,7 @@ function lockedMessage(i, st){
 function toggle(i, id){
   var st = compute();
   if(!st[i].unlocked || st[i].frozen) return;
+  if(!testMode && semRede){ sfx('trancado'); toast('SEM CONEXÃO. TENTANDO DE NOVO...'); return; }
   if(!testMode && !canWrite){ sfx('trancado'); toast('SÓ CAIO LUIGI E RENARIA PODEM MARCAR AS MISSÕES.'); return; }
   var val = !isDone(i,id), key = mk(i)+'_'+id;
   if(val){ hitFlag = true; popId = id; if(testMode || (db && canWrite)){ sfx('hit'); var nd=needOf(i), dc=doneCount(i), hf=Math.ceil(nd/2); if(nd>1 && dc<hf && dc+1>=hf && dc+1<nd) sfx('check',.35); } }
@@ -1237,7 +1239,6 @@ function renderFitas(){
 
 function setTest(on){
   testMode = on;
-  try{ localStorage.setItem('srw_teste', on ? 'on' : 'off'); }catch(e){}
   if(on){ testDate = TEST_DEFAULT_DATE; localChecks = {}; localFitas = {}; }
   openMonth = null; baselineDone = true;
   var st = compute(); for(var i=0;i<12;i++) wonPrev[i] = st[i].unlocked && st[i].won;
@@ -1441,6 +1442,7 @@ async function boot(){
   buildCastles();
   renderMap();
   if(!(window.claude && window.claude.use)){ signedOut = true; acessoOk = true; renderMap(); return; }
+  if(window.CONTA) window.CONTA.aviso = function(x){ semRede = x; renderNotes(compute()); };
   try{ user = await window.claude.use('user'); }catch(e){ user = null; }
   if(user){
     try{ isOwner = (await user.isOwner()) === true; }catch(e){ isOwner = false; }
@@ -1451,8 +1453,7 @@ async function boot(){
   $('editBtn').classList.toggle('hidden', !isOwner);
   $('fitasBtn').classList.toggle('hidden', !isOwner || !USE_FITAS);
   if(isOwner){
-    var off = false; try{ off = localStorage.getItem('srw_teste')==='off'; }catch(e){}
-    if(!off){ testMode = true; testDate = TEST_DEFAULT_DATE; localChecks = {}; localFitas = {}; }
+    /* o jogo sempre abre valendo; o modo teste só liga pelo botão TESTAR */
     $('testBtn').classList.toggle('hidden', testMode);
     lastCur = -1; afterData();
   }
