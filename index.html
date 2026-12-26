@@ -5,14 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Super Recai World 2027</title>
 <meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/icone.png">
 <link rel="preload" as="image" href="img/logo.webp">
 <link rel="preload" as="image" href="img/ele.webp">
 <link rel="preload" as="image" href="img/cachorro.webp">
 <link rel="preload" as="image" href="img/ela.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonte/pixel.woff2" crossorigin>
 <style>
+/* fontes guardadas no próprio site: não dependem de nenhum outro endereço */
+@font-face{font-family:'Press Start 2P';font-style:normal;font-weight:400;font-display:swap;src:url(fonte/pixel.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonte/nunito-800.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:900;font-display:swap;src:url(fonte/nunito-900.woff2) format('woff2')}
 /* maiúsculas acentuadas que a fonte pixelada desenha pequenas */
 @font-face{font-family:'SRW Acentos';src:url(data:font/woff2;base64,d09GMgABAAAAAAOkAAoAAAAACZgAAANXAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAZAqIOIZVATYCJAMcCxwABCAFhSAHgRwb6gcILgdsYxTaD3FEai/cu8UQiqUzlBDirMvHUi7453+sdd+XkS+oRzLZQhWRBFG8UzqZkMxXktjpu1PaXM3ls+zLyu5EPbICIIv7QJdwITv1ts4QHoXb7sPiQkqCYLcIMAsSvf8B6hFW0eD/v5+r/04lm7R5yFrC0krauXf/bo7pNCLaOefxEQ2FROT0VdIyjUglUhoeEi2gps0i+32JwmrWIm39iFhbCY9jpdAAI6kWC/f8tZXwh56Y6vMGu9nEjqTTwejLayhhKPDEG5/4yg/+VsE9b3zwlW/6L1UZlJMUzUoNV1fYCtQZOqSBKM2y6KKLQ/I3T2CnrLZj68atV/oGly6lIbexL3UN5KMWjkxMdkEJmxXeEWGhyGoRDOYzndQu3CLGonZnB/cX67tiM1HLMYeCiWNPnCn6oFqCi/hQxxF8xGxjZX19WjBTPCVEZGPM6bIX8vUUbG20TS3T6wZW0ZWzRytGg9Ilzg1uGJze2f8ncdJN4jRRmVmZDqJ/ap8mIja5ns0zGlroHNGjX/TFJbpWsSjRbLgpC2mQaSRxehGis8P8xIvxfpqGZPzrVpIphFe0FLk52vCFvxjr9+jMfckA/3Lt7S8nVEmiLeN/ZgEQIPj3/bKw4h78ZCuA/2OP886zqu1xVliwGAAEbRK1M+gOVlaKlK34fQGZfi4ADKxEldhmpbvLokVEZDdiKHL4dGbEIztyZeAvt1pEtDRiqNHVg8x51ztIvLRYG+/wBwyVo/BirH8aLr/4dsCzYuu7/D5+Lp75+q3tvYjgW654K5p++HlMyAPCaDiDwvF2gSk/j1sdNdq/aiBn+TbNdDS01oUy/lXExprBevFwu4YNkxBKbH0HRbZXvod7UzlkKWFEd2R7WzsqEBMRFQPGdhDokyGFAoyoFmSPdh86zByglfG/vECj2mFkCuCxwqzdybvHXKC4jJALpPIKAIY91Q4YQgok06E1UMVcqEDXwhkCAt1hwcjQjGptBaOsMUqOzS3NyauMOhraLj2ikLHbto+ATJsgKrS+BsqM9f0QFisMCFi0NzGaaABsl+p3guLmnmJF8Ah7shAbK6+RQUZWTl4FFVVSWUFRSbm4d/eRSCkqtRFtTBvXZrUFTdlajmsT2iTjjTQAAAA=) format('woff2')}
 :root{
@@ -24,6 +27,7 @@
 @supports(height:100svh){:root{--sh:calc(100svh - 24px)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
+*,*::before,*::after{font-variant-ligatures:none!important} /* sem isto a fonte pixelada junta "fi" num quadradinho só */
 body{
   font-family:'SRW Acentos','Press Start 2P',ui-monospace,monospace;color:#fff;font-size:10px;line-height:1.7;overflow:hidden;
   background-color:#f4c98a;
@@ -329,7 +333,7 @@ img{display:block;max-width:100%}
 .fim .rw{transform-origin:50% 100%;animation:fmHop .62s ease-in-out var(--h) infinite}.fim .row img{display:block;width:42px;height:auto;max-width:none;transform:scale(0);animation:fmPop .4s cubic-bezier(.2,1.8,.4,1) var(--t) forwards}
 .fim .fw{position:absolute;width:0;height:0}
 .fim .fw i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:1px;background:var(--c);opacity:0;animation:fmFw 1.6s ease-out var(--t) infinite}
-.fim .hint{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:7px 10px;background:#000;border:3px solid #f1c27a;border-radius:5px;font:8px/1 'SRW Acentos','Press Start 2P',monospace;color:#ffcf1f;white-space:nowrap;opacity:0;animation:fmBlink 1.1s steps(2,jump-none) 11.9s infinite;pointer-events:none;z-index:3}
+.fim .hint{position:absolute;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);padding:7px 10px;background:#000;border:3px solid #f1c27a;border-radius:5px;font:8px/1 'SRW Acentos','Press Start 2P',monospace;color:#ffcf1f;white-space:nowrap;opacity:0;animation:fmBlink 1.1s steps(2,jump-none) 11.9s infinite;pointer-events:none;z-index:3}
 .fim.rec .hint{display:none}
 @keyframes fmIn{to{opacity:1}}@keyframes fmOut{from{opacity:1}to{opacity:0}}
 @keyframes fmShow{to{opacity:1}}@keyframes fmHide{to{opacity:0}}
@@ -491,6 +495,32 @@ body.modal #map *{animation-play-state:paused!important}
 .cst .lista{height:0;min-height:100%;margin:0 -12px 0 0}
 .cst .rola{padding-left:2px}
 }
+/* celular deitado: balão ao lado do monstro (letra legível) e botões sempre à vista */
+@media(min-aspect-ratio:1/1) and (max-height:500px){
+.cst .stage{width:100%;height:calc(var(--vh)*92 - 122px);position:relative;overflow:hidden;display:grid;grid-template-columns:46% 54%;grid-template-rows:minmax(0,1fr);background:#005ffb}
+.cst .sky{height:auto;min-height:0;padding:1.6cqw 0 1.6cqw 1.8cqw;background:none}
+.cst .bub{height:100%}
+.cst .sc{align-self:end;margin:0}
+.cst .bub::after{left:100%;bottom:20%;margin:0;border:0 solid transparent;border-width:1.6cqw 0 3.2cqw 5cqw;border-left-color:#1b1b1b}
+.cst .bub::before{left:calc(100% - .5cqw);bottom:calc(20% + 1cqw);margin:0;border:0 solid transparent;border-width:1cqw 0 2cqw 3.4cqw;border-left-color:#fffdf5}
+.cst .stage:has(.venc){display:block}
+.cst .stage:has(.venc) .sky{position:absolute;left:0;right:0;top:0;padding:1.4cqw 1.8cqw 0}
+.cst .stage:has(.venc) .sc{position:absolute;left:0;right:0;bottom:0}
+.cst .sky .venc{height:13cqw;margin:0 auto;width:78%;font-size:3.6cqw}
+.victory{padding:8px}
+.victory .panel{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;align-content:center;column-gap:16px;max-width:760px;padding:12px 14px}
+.victory .panel>h2{grid-column:2;grid-row:1;align-self:end}
+.victory .panel>.winwrap{grid-column:1;grid-row:1/5;align-self:center;margin:0}
+.victory .panel>h3{grid-column:2;grid-row:2;font-size:12px;margin-top:4px}
+.victory .panel>.txt{grid-column:2;grid-row:3;line-height:1.8}
+.victory .panel>.go{grid-column:2;grid-row:4;justify-self:center;align-self:start}
+.rever{padding:6px}
+.rever .panel{padding:10px 16px}
+.rever img{height:74px}
+.rever h2{margin:6px 0 4px}
+.rever p{margin:0 0 6px}
+.fim .hint{top:auto;bottom:12px;left:auto;right:12px;transform:none}
+}
 
 /* placa por cima do desenho, só quando o nome é trocado na planilha */
 .placa{position:absolute;left:1%;right:1%;bottom:0;height:33%;z-index:2;display:flex;flex-direction:column;align-items:center;font-family:Nunito,system-ui,sans-serif;font-weight:900;text-transform:uppercase;line-height:1;white-space:nowrap}
@@ -605,7 +635,7 @@ var testMode = false, testDate = TEST_DEFAULT_DATE;   // modo teste: só o dono,
 var openMonth = null, editMonth = 0, editing = false;
 var baselineDone = false, wonPrev = {};
 var hitFlag = false, popId = null;
-var chains = {};
+var chains = {}, pend = 0, pendLento = false; /* pend: marcações que o banco ainda não confirmou */
 var loadTimer = null, loadFailed = false, signedOut = false;
 var lastCur = -1, pendingFita = null, fitasOpen = false;
 
@@ -625,7 +655,7 @@ function daysUntil(dateStr){
 function fmtBR(s){ return s.split('-').reverse().join('/'); }
 var USE_FITAS = false; /* regra das fitas/QR desligada por enquanto */
 function fitaLida(i){ if(!USE_FITAS || testMode) return true; var f = testMode ? localFitas[mk(i)] : fitas[mk(i)]; return !!(f && f.lida); }
-var LISTAS_BASE = {"m01": {"items": [{"id": "b1", "text": "Visitar um museu que nunca fomos."}, {"id": "b2", "text": "Ver uma peça de teatro."}, {"id": "b3", "text": "Cozinhar uma comida que nunca fizemos antes."}, {"id": "b4", "text": "Ir aos bloquinhos de pré-Carnaval."}, {"id": "b5", "text": "Ouvir um picolé de limão juntos"}, {"id": "b6", "text": "Assistir um filme de qualidade duvidosa"}, {"id": "b7", "text": "Ir no AJ (vale ir em dezembro 2025)"}]}, "m02": {"items": [{"id": "b1", "text": "Ir ao show do Foo Fighters."}, {"id": "b2", "text": "Conhecer um bar que nunca fomos."}, {"id": "b3", "text": "Fazer uma viagem, mesmo que seja curta."}, {"id": "b4", "text": "Tomar café da manhã em um lugar onde nunca tomamos."}, {"id": "b5", "text": "Comprar uma prantinha nova"}, {"id": "b6", "text": "Ficar uma parte do dia tomando sol"}, {"id": "b7", "text": "Tomar um negócinho na varanda"}]}, "m03": {"items": [{"id": "b1", "text": "Fazer uma aula experimental de escalada."}, {"id": "b2", "text": "Conhecer um cinema diferente que nunca fomos."}, {"id": "b3", "text": "Comer pizza no Brotto"}, {"id": "b4", "text": "Tomar um drink novo."}, {"id": "b5", "text": "Ir ao Lollapalooza"}, {"id": "b6", "text": "Descobrir e ouvir juntos um podcast novo"}, {"id": "b7", "text": "Ir na Gataria ateliê de vinho"}, {"id": "b8", "text": "Ir na Janela do vinho – Buchette del Vino"}]}, "m04": {"items": [{"id": "b1", "text": "Ir no farol Santander"}, {"id": "b2", "text": "Fazer uma viagem"}, {"id": "b3", "text": "Dar uma volta na Paulista"}, {"id": "b4", "text": "Fazer um programa cultural diferente"}, {"id": "b5", "text": "Ir no sesc"}, {"id": "b6", "text": "Dar um rolê em um bairro novo"}, {"id": "b7", "text": "Ficar morgando"}]}, "m05": {"items": [{"id": "b1", "text": "Ir no bar do cofre"}, {"id": "b2", "text": "Comer um pastel na feira"}, {"id": "b3", "text": "Ir em alguma feirinha"}, {"id": "b4", "text": "Assistir um filme de qualidade duvidosa"}, {"id": "b5", "text": "Começar a ver uma série nova"}, {"id": "b6", "text": "Ir no bar/restaurante do Acre"}, {"id": "b7", "text": "Conhecer um parque diferente que nunca fomos."}]}, "m06": {"items": [{"id": "b1", "text": "Ir no cinesala"}, {"id": "b2", "text": "Tomar um negócinho na varanda"}, {"id": "b3", "text": "Ir na Gataria ateliê de vinho"}, {"id": "b4", "text": "Dar um rolê em algum bairro novo"}, {"id": "b5", "text": "Ir no Motel Restaurante"}, {"id": "b6", "text": "Ir em alguma quermesse"}]}, "m07": {"items": [{"id": "b1", "text": "Comemorar o niver de alguém"}, {"id": "b2", "text": "Ver uma peça de teatro"}, {"id": "b3", "text": "Conhecer um novo restaurante chique"}, {"id": "b4", "text": "Tomar café da manha em algum lugar diferente"}, {"id": "b5", "text": "Fazer uma viagem"}]}, "m08": {"items": [{"id": "b1", "text": "Dar um rolê em algum bairro novo"}, {"id": "b2", "text": "Ir no bar Camara Fria"}, {"id": "b3", "text": "Ir no Bar escondido – Nextdoor"}, {"id": "b4", "text": "Tomar café da manha em um lugar diferente"}, {"id": "b5", "text": "Assistir uma série de qualidade duvidosa"}]}, "m09": {"items": [{"id": "b1", "text": "Fazer uma viagem"}, {"id": "b2", "text": "Comprar uma prantinha"}, {"id": "b3", "text": "Ficar morgando"}, {"id": "b4", "text": "Ir no cinemarquise"}, {"id": "b5", "text": "Almoçar no Sesc"}]}, "m10": {"items": [{"id": "b1", "text": "Conhecer um bairro novo"}, {"id": "b2", "text": "Ir no cinesala"}, {"id": "b3", "text": "Ouvir um picolé de limão juntos"}]}, "m11": {"items": [{"id": "b1", "text": "Ficar morgando"}, {"id": "b2", "text": "Fazer uma viagem juntos"}]}, "m12": {"items": [{"id": "b1", "text": "Fazer um jantarzinho ou almocinho"}, {"id": "b2", "text": "Comprar prantinhas"}, {"id": "b3", "text": "Assistir um filme de qualidade duvidosa juntos"}, {"id": "b4", "text": "Comer em algum lugar chique"}]}};
+var LISTAS_BASE = {"m01": {"items": [{"id": "b1", "text": "Visitar um museu que nunca fomos."}, {"id": "b2", "text": "Ver uma peça de teatro."}, {"id": "b3", "text": "Cozinhar uma comida que nunca fizemos antes."}, {"id": "b4", "text": "Ir aos bloquinhos de pré-Carnaval."}, {"id": "b5", "text": "Ouvir um picolé de limão juntos"}, {"id": "b6", "text": "Assistir um filme de qualidade duvidosa"}, {"id": "b7", "text": "Ir no AJ (vale ir em dezembro 2025)"}]}, "m02": {"items": [{"id": "b1", "text": "Ir ao show do Foo Fighters."}, {"id": "b2", "text": "Conhecer um bar que nunca fomos."}, {"id": "b3", "text": "Fazer uma viagem, mesmo que seja curta."}, {"id": "b4", "text": "Tomar café da manhã em um lugar onde nunca tomamos."}, {"id": "b5", "text": "Comprar uma prantinha nova"}, {"id": "b6", "text": "Ficar uma parte do dia tomando sol"}, {"id": "b7", "text": "Tomar um negocinho na varanda"}]}, "m03": {"items": [{"id": "b1", "text": "Fazer uma aula experimental de escalada."}, {"id": "b2", "text": "Conhecer um cinema diferente que nunca fomos."}, {"id": "b3", "text": "Comer pizza no Brotto"}, {"id": "b4", "text": "Tomar um drink novo."}, {"id": "b5", "text": "Ir ao Lollapalooza"}, {"id": "b6", "text": "Descobrir e ouvir juntos um podcast novo"}, {"id": "b7", "text": "Ir na Gataria ateliê de vinho"}, {"id": "b8", "text": "Ir na Janela do vinho – Buchette del Vino"}]}, "m04": {"items": [{"id": "b1", "text": "Ir no farol Santander"}, {"id": "b2", "text": "Fazer uma viagem"}, {"id": "b3", "text": "Dar uma volta na Paulista"}, {"id": "b4", "text": "Fazer um programa cultural diferente"}, {"id": "b5", "text": "Ir no sesc"}, {"id": "b6", "text": "Dar um rolê em um bairro novo"}, {"id": "b7", "text": "Ficar morgando"}]}, "m05": {"items": [{"id": "b1", "text": "Ir no bar do cofre"}, {"id": "b2", "text": "Comer um pastel na feira"}, {"id": "b3", "text": "Ir em alguma feirinha"}, {"id": "b4", "text": "Assistir um filme de qualidade duvidosa"}, {"id": "b5", "text": "Começar a ver uma série nova"}, {"id": "b6", "text": "Ir no bar/restaurante do Acre"}, {"id": "b7", "text": "Conhecer um parque diferente que nunca fomos."}]}, "m06": {"items": [{"id": "b1", "text": "Ir no cinesala"}, {"id": "b2", "text": "Tomar um negocinho na varanda"}, {"id": "b3", "text": "Ir na Gataria ateliê de vinho"}, {"id": "b4", "text": "Dar um rolê em algum bairro novo"}, {"id": "b5", "text": "Ir no Motel Restaurante"}, {"id": "b6", "text": "Ir em alguma quermesse"}]}, "m07": {"items": [{"id": "b1", "text": "Comemorar o niver de alguém"}, {"id": "b2", "text": "Ver uma peça de teatro"}, {"id": "b3", "text": "Conhecer um novo restaurante chique"}, {"id": "b4", "text": "Tomar café da manhã em algum lugar diferente"}, {"id": "b5", "text": "Fazer uma viagem"}]}, "m08": {"items": [{"id": "b1", "text": "Dar um rolê em algum bairro novo"}, {"id": "b2", "text": "Ir no bar Câmara Fria"}, {"id": "b3", "text": "Ir no Bar escondido – Nextdoor"}, {"id": "b4", "text": "Tomar café da manhã em um lugar diferente"}, {"id": "b5", "text": "Assistir uma série de qualidade duvidosa"}]}, "m09": {"items": [{"id": "b1", "text": "Fazer uma viagem"}, {"id": "b2", "text": "Comprar uma prantinha"}, {"id": "b3", "text": "Ficar morgando"}, {"id": "b4", "text": "Ir no cinemarquise"}, {"id": "b5", "text": "Almoçar no Sesc"}]}, "m10": {"items": [{"id": "b1", "text": "Conhecer um bairro novo"}, {"id": "b2", "text": "Ir no cinesala"}, {"id": "b3", "text": "Ouvir um picolé de limão juntos"}]}, "m11": {"items": [{"id": "b1", "text": "Ficar morgando"}, {"id": "b2", "text": "Fazer uma viagem juntos"}]}, "m12": {"items": [{"id": "b1", "text": "Fazer um jantarzinho ou almocinho"}, {"id": "b2", "text": "Comprar prantinhas"}, {"id": "b3", "text": "Assistir um filme de qualidade duvidosa juntos"}, {"id": "b4", "text": "Comer em algum lugar chique"}]}};
 function itemsOf(i){ var l = lists[mk(i)] || LISTAS_BASE[mk(i)]; return (l && Array.isArray(l.items)) ? l.items.filter(function(x){return x && x.id && x.text;}) : []; }
 function isDone(i,id){
   var k = mk(i)+'_'+id, c = testMode ? localChecks[k] : checks[k];
@@ -733,6 +763,7 @@ function renderNotes(st){
        + '<button type="button" class="chip btn red" data-act="exittest">SAIR DO TESTE</button></div>';
   }
   var d = daysUntil(startOf(0));
+  if(pendLento) h += '<p class="note warn">SEM CONEXÃO. NÃO FECHEM O JOGO ATÉ SALVAR.</p>';
   if(semRede) h += '<p class="note warn">SEM CONEXÃO. TENTANDO DE NOVO...</p>';
   else if(signedOut) h += '<p class="note warn">MODO VISITA.</p>';
   else if(loadFailed) h += '<p class="note warn">NÃO CONSEGUI ALCANÇAR OS DADOS AINDA. O PROGRESSO PODE ESTAR DESATUALIZADO.</p>';
@@ -842,7 +873,7 @@ function saveEdit(){
   var btn = $('saveBtn'), msg = $('editMsg');
   msg.classList.remove('hidden');
   if(!db){ msg.className='msg'; msg.textContent='SEM CONEXÃO COM OS DADOS.'; return; }
-  btn.disabled = true;
+  btn.disabled = true; msg.className='msg'; msg.textContent='SALVANDO...';
   db.doc('lists/'+mk(editMonth)).set({items:items}).then(function(){
     btn.disabled = false; msg.className='msg ok'; msg.textContent='LISTA DE '+MESES[editMonth].toUpperCase()+' SALVA.';
   }).catch(function(){
@@ -974,16 +1005,22 @@ function toggle(i, id){
   if(testMode){ localChecks[key] = {done:val}; if(cai) gravaVitoria(i, false); afterData(); return; }
   if(!db || !canWrite){ toast('NÃO DÁ PARA SALVAR AGORA.'); return; }
   var ref = db.doc('checks/'+key);
-  chains[key] = (chains[key]||Promise.resolve()).then(function(){ return ref.set({m:mk(i), item:id, done:val}); }).then(function(){ if(cai) return gravaVitoria(i, false); }).catch(function(e){
+  chains[key] = (chains[key]||Promise.resolve()).then(function(){ return acompanha(ref.set({m:mk(i), item:id, done:val})); }).then(function(){ if(cai) return gravaVitoria(i, false); }).catch(function(e){
     if(e && e.code==='invalid_argument'){ canWrite = false; renderNotes(compute()); renderSheet(); toast('VOCÊ NÃO TEM PERMISSÃO PARA MARCAR.'); }
     else toast('NÃO CONSEGUI SALVAR. TENTE DE NOVO.');
   });
+}
+function acompanha(p){
+  pend++;
+  var t = setTimeout(function(){ if(!pendLento){ pendLento = true; renderNotes(compute()); toast('SEM CONEXÃO. NÃO FECHEM O JOGO ATÉ SALVAR.'); } }, 6000);
+  function fim(){ clearTimeout(t); pend--; if(!pend && pendLento){ pendLento = false; renderNotes(compute()); toast('PRONTO, TUDO SALVO.'); } }
+  p.then(fim, fim); return p;
 }
 function handleVictory(){
   var st = compute(), fresh = [];
   for(var i=0;i<12;i++){
     var w = st[i].unlocked && st[i].won;
-    if(baselineDone && w && !wonPrev[i] && openMonth===i && !st[i].frozen) fresh.push(i);
+    if(baselineDone && w && !wonPrev[i] && openMonth===i) fresh.push(i); /* vale também para o mês vencido com atraso */
     wonPrev[i] = w;
   }
   if(fresh.length) showVictory(fresh[0]);
@@ -1121,7 +1158,7 @@ function showFim(rec){
     +'</div><span class="hint">TOQUE PARA CONTINUAR</span>';
   d.innerHTML=h; document.body.appendChild(d); syncModal();
   var st=d.querySelector('.fst');
-  function fit(){ var W=d.clientWidth, H=d.clientHeight, sc=(W/H<.75)?Math.max(W/360,H/640):Math.min(W/360,H/640); st.style.setProperty('--fs',sc); }
+  function fit(){ var W=d.clientWidth, H=d.clientHeight, sc=(W/H<.585)?Math.max(W/360,H/640):Math.min(W/360,H/640); st.style.setProperty('--fs',sc); }
   fit(); window.addEventListener('resize',fit);
   stopVit(); stopSfx(fimS);
   if(!rec){
@@ -1161,7 +1198,7 @@ function loadSfx(){
 }
 function sfx(k,delay,bag,vol){
   var c=audioCtx(); if(!c) return; var b=SFX[k]; if(!b){ loadSfx(); return; }
-  try{ var src=c.createBufferSource(), g=c.createGain(); src.buffer=b; g.gain.value=vol||0.8; src.connect(g); g.connect(c.destination); src.start(c.currentTime+(delay||0)); if(bag) bag.push(src); }catch(e){}
+  try{ var src=c.createBufferSource(), g=c.createGain(), v, t0, t1; src.buffer=b; v=vol||0.8, t0=c.currentTime+(delay||0), t1=t0+b.duration; g.gain.setValueAtTime(v,t0); if(b.duration>.05){ g.gain.setValueAtTime(v,t1-.012); g.gain.linearRampToValueAtTime(0,t1); } src.connect(g); g.connect(c.destination); src.start(t0); if(bag) bag.push(src); }catch(e){}
 }
 function stopSfx(bag){ while(bag && bag.length){ try{ bag.pop().stop(); }catch(e){} } }
 var vicS=[], heartS=[];
@@ -1180,6 +1217,12 @@ var vicS=[], heartS=[];
 var vitoria = null;
 try{ vitoria = new Audio('audio/vitoria.mp3'); vitoria.preload='none'; vitoria.volume=0.85; }catch(e){}
 function stopVit(){ if(!vitoria) return; try{ vitoria.pause(); vitoria.currentTime=0; }catch(e){} }
+/* saiu do jogo (outra aba, outro app, tela apagada): a música pausa e volta de onde parou */
+var pausados = [];
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden){ [abertura, vitoria].forEach(function(a){ if(a && !a.paused && !a.ended){ pausados.push(a); try{ a.pause(); }catch(e){} } }); }
+  else { pausados.splice(0).forEach(function(a){ if((a===abertura && openMonth!==null && !$('fim')) || (a===vitoria && !$('vic'))) return; try{ var p=a.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }); }
+});
 function syncModal(){ document.body.classList.toggle('modal', openMonth!==null || !!$('vic') || !!document.querySelector('.heartscene') || !!$('fim')); }
 try{ new MutationObserver(function(){ syncModal(); }).observe(document.body,{childList:true}); }catch(e){}
 function closeVictory(){ stopVit(); stopSfx(vicS); var v=$('vic'); if(v) v.remove(); var c=$('conf'); if(c) c.remove(); syncModal(); }
