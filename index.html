@@ -627,6 +627,8 @@ var NEED_PCT = 70;
 var TEST_DEFAULT_DATE = YEAR+'-01-01';
 
 /* ---------- STATE ---------- */
+/* RODADA: trocar este código zera as marcações, as vitórias e a contagem do vídeo de todo mundo, sem mexer nas missões */
+var RODADA = 'r2_';
 var lists = {}, checks = {}, localChecks = {}, fitas = {}, localFitas = {};
 var loaded = {lists:false, checks:false, fitas:false};
 var db = null, user = null;
@@ -673,7 +675,7 @@ function gravaVitoria(i, v){
   if(testMode){ localChecks[key] = {done:v}; return Promise.resolve(); }
   if(!db || !canWrite) return Promise.resolve();
   vEnvio[i] = 1;
-  return db.doc('checks/'+key).set({m:mk(i), item:'_v', done:v}).catch(function(){}).then(function(){ delete vEnvio[i]; });
+  return db.doc('checks/'+RODADA+key).set({m:mk(i), item:'_v', done:v}).catch(function(){}).then(function(){ delete vEnvio[i]; });
 }
 function guardaVitorias(){
   if(planAberta() || editing || (!testMode && (!baselineDone || !canWrite))) return;
@@ -1004,7 +1006,7 @@ function toggle(i, id){
   var cai = !val && venceu(i) && !bateu(i, doneCount(i)-1);
   if(testMode){ localChecks[key] = {done:val}; if(cai) gravaVitoria(i, false); afterData(); return; }
   if(!db || !canWrite){ toast('NÃO DÁ PARA SALVAR AGORA.'); return; }
-  var ref = db.doc('checks/'+key);
+  var ref = db.doc('checks/'+RODADA+key);
   chains[key] = (chains[key]||Promise.resolve()).then(function(){ return acompanha(ref.set({m:mk(i), item:id, done:val})); }).then(function(){ if(cai) return gravaVitoria(i, false); }).catch(function(e){
     if(e && e.code==='invalid_argument'){ canWrite = false; renderNotes(compute()); renderSheet(); toast('VOCÊ NÃO TEM PERMISSÃO PARA MARCAR.'); }
     else toast('NÃO CONSEGUI SALVAR. TENTE DE NOVO.');
@@ -1309,9 +1311,9 @@ function stopMusic(){ if(!abertura) return; try{ abertura.pause(); abertura.curr
 var starting = false, introReady = false, introGo = false, introForce = false, videoDone = true;
 /* história: toca sozinha nas 2 primeiras vezes de cada pessoa; depois o jogo pergunta */
 var vvMem = 0, vvConta = null;
-function vezesVideo(){ var n = 0; try{ n = parseInt(localStorage.getItem('srw_historia'),10)||0; }catch(e){} return Math.max(n, vvMem); }
-function guardaVideo(n){ vvMem = Math.max(vvMem, n); try{ localStorage.setItem('srw_historia', String(vvMem)); }catch(e){} }
-function contaVideo(){ var n = vezesVideo()+1; guardaVideo(n); if(vvConta){ try{ var p = vvConta.set({historia:n}); if(p&&p.catch) p.catch(function(){}); }catch(e){} } }
+function vezesVideo(){ var n = 0; try{ n = parseInt(localStorage.getItem('srw_historia_'+RODADA),10)||0; }catch(e){} return Math.max(n, vvMem); }
+function guardaVideo(n){ vvMem = Math.max(vvMem, n); try{ localStorage.setItem('srw_historia_'+RODADA, String(vvMem)); }catch(e){} }
+function contaVideo(){ var n = vezesVideo()+1; guardaVideo(n); if(vvConta){ try{ var p = vvConta.set({historia:n, rodada:RODADA}); if(p&&p.catch) p.catch(function(){}); }catch(e){} } }
 function historia(done){
   if(vezesVideo() < 2){ contaVideo(); playIntroVideo(done); return; }
   var d = document.createElement('div'); d.className = 'rever'; d.id = 'rever';
@@ -1503,7 +1505,7 @@ async function boot(){
   readHash();
   try{ db = await window.claude.use('db'); }catch(e){ db = null; }
   if(!db){ signedOut = true; renderMap(); return; }
-  if(canWrite && user){ try{ var uid = await user.id(); if(uid){ vvConta = db.doc('data/users/'+uid+'/prefs'); vvConta.get().then(function(x){ var n = x.exists && x.data().historia; if(typeof n==='number') guardaVideo(n); }).catch(function(){}); } }catch(e){} }
+  if(canWrite && user){ try{ var uid = await user.id(); if(uid){ vvConta = db.doc('data/users/'+uid+'/prefs'); vvConta.get().then(function(x){ var n = x.exists && x.data().rodada===RODADA && x.data().historia; if(typeof n==='number') guardaVideo(n); }).catch(function(){}); } }catch(e){} }
   loadTimer = setTimeout(function(){ if(!(loaded.lists && loaded.checks && loaded.fitas)){ loadFailed = true; renderMap(); } }, 10000);
   db.collection('lists').onSnapshot(function(snap){
     var o = {}; snap.docs.forEach(function(d){ o[d.id] = d.data(); }); lists = o; plDados();
@@ -1519,7 +1521,7 @@ async function boot(){
     if(loaded.fitas){ afterData(); } else markLoaded('fitas');
   }, function(err){ loadFailed = true; renderMap(); });
   db.collection('checks').onSnapshot(function(snap){
-    var o = {}; snap.docs.forEach(function(d){ o[d.id] = d.data(); }); checks = o;
+    var o = {}; snap.docs.forEach(function(d){ if(d.id.indexOf(RODADA)===0) o[d.id.slice(RODADA.length)] = d.data(); }); checks = o;
     if(loaded.checks){ afterData(); } else markLoaded('checks');
   }, function(err){ loadFailed = true; renderMap(); });
 }
